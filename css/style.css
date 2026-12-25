@@ -12,3 +12,5 @@ button{min-height:48px;min-width:48px;padding:8px 16px;font:inherit;font-weight:
 #msg{font-weight:700;color:#b3261e}
 .kampung{display:block;width:100%;max-width:520px;margin:auto}.loc{cursor:pointer}.loc:hover rect,.loc:focus rect{fill:#ffd23f}.kunci{opacity:.45}
 #suara{margin-left:0}
+.adegan{display:block;width:100%;border-radius:18px}.warga{cursor:pointer;animation:napas 2s infinite alternate;transform-box:view-box}.jalan .kaki{animation:langkah .4s infinite alternate}.jalan .k2{animation-delay:-.4s}@keyframes langkah{from{transform:translateY(-4px)}to{transform:translateY(0)}}@keyframes napas{to{opacity:.92}}.koin{font-size:44px;animation:jatuh .8s ease-out}@keyframes jatuh{from{transform:translateY(-60px);opacity:0}}
+body.t0,body.t3{background:#ffefd5}body.t1,body.t4{background:#f3e0c7}body.t2,body.t5{background:#dcedc8}body.t6{background:#e1d5f5}
