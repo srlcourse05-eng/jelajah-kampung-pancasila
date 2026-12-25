@@ -29,7 +29,7 @@ if(j<=s){cur=jalur.shift()}else cur=[cur[0]+dx/j*s,cur[1]+dy/j*s];taruh(cur[0],c
 if((injak+=d)>.26){injak=0;bunyi([110],'sine',.12)}
 if(jalur.length)return requestAnimationFrame(gerak);tempat=l;aku.classList.remove('jalan');bunyi([523,784],'triangle');const ms=misiDi(l);setTimeout(()=>{if(aku.isConnected)main(ms.find(m=>!st[m.id])||ms[0])},350)};requestAnimationFrame(gerak)};
 g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}})}
-function dalam(l){const A_=anak,dasar=[['#fff3d6','#bc8f6a'],['#b3e5fc','#a1887f'],['#b3e5fc','#7cb342'],['#b3e5fc','#9ccc65'],['#ffe0b2','#c8a27a'],['#b3e5fc','#d9a86c'],['#311b92','#6d4c41']][l];
+function dalam(l,kosong){const A_=kosong?()=>"":anak,dasar=[['#fff3d6','#bc8f6a'],['#b3e5fc','#a1887f'],['#b3e5fc','#7cb342'],['#b3e5fc','#9ccc65'],['#ffe0b2','#c8a27a'],['#b3e5fc','#d9a86c'],['#311b92','#6d4c41']][l];
 const isi=[
 R(80,22,200,78,'#8d6e63',4)+R(86,28,188,66,'#2e7d32')+T(180,66,18,'Ayo Belajar!','#fff')+bendera(32,70)+A_(105,160,'#fff','#d32f2f','Selamat pagi!',1.3)+A_(255,160,'#fff','#d32f2f','Aku sudah piket.',1.3)+R(85,142,45,8,'#6d4c41')+R(235,142,45,8,'#6d4c41'),
 P('20,52 90,8 270,8 340,52','#8d4a2b')+[36,314].map(x=>R(x,50,12,100,'#6d4c41')).join('')+A_(180,135,'#8e24aa','#444','Mari bermusyawarah.',1.5)+[90,135,225,270].map((x,i)=>A_(x,168,['#1e88e5','#43a047','#fb8c00','#e91e63'][i],'#444','Saya usul...',1.1)).join(''),
