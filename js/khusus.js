@@ -174,8 +174,26 @@ Bicara dan sepakat|oh|#Bergiliran,ya
 Berteriak paling|mx|#AKU!,tidak
 `.trim().split('\n').forEach(l=>{const [k,...v]=l.split('|');X[k]=v});
 const khusus=k=>X[k]||X[Object.keys(X).filter(n=>!/^[KT]\d-/.test(n)&&k.startsWith(n)).sort((a,b)=>b.length-a.length)[0]];
-function susun(cast,[aksi,benda]){const a=[...aksi].map(h=>HURUF[h]),tiga=a.length>2,px=tiga?[52,312,122]:[75,285],it=benda?benda.split(','):[],tengah=tiga?218:180,jarak=it.length>2?58:66;
+const LANTAI={meja:1,rak:1,pintu:1,kotaksuara:1,pot:1,panci:1,keran:1,speaker:1};
+function susun(cast,[aksi,benda]){const a=[...aksi].map(h=>HURUF[h]),tiga=a.length>2,px=tiga?[60,300,132]:[95,265],it=benda?benda.split(',').filter(n=>n[0]=='#'||BENDA[n]):[];
 const muka=v=>v=='marah'||v=='coret'||v=='cuek'?'marah':v=='sedih'||v=='jatuh'?'sedih':'senang';
-return it.map((n,i)=>`<g transform="translate(${tengah+(i-(it.length-1)/2)*jarak} 138)"><g class="apung">${n[0]=='#'?tulis(n.slice(1)):BENDA[n]}</g></g>`).join('')+a.map((v,i)=>tokoh(px[i],orang(i<2?cast[i]:'P',v,muka(v),ALAT[v]),v=='cuek'||(i==1&&v!='cuek'),i?'':'datang')).join('')}
+const pegang=[],lantai=[];it.forEach(n=>(!LANTAI[n]&&pegang.length<a.length?pegang:lantai).push(n));
+const gambar=(n,cermin)=>`<g transform="translate(0 33) rotate(62) scale(${cermin?-1:1} 1)"><g transform="scale(${n[0]=='#'?.75:.7})">${n[0]=='#'?tulis(n.slice(1)):BENDA[n]}</g></g>`;
+if(a[0]=='tata'){const n=it[0]=='mainan'?'mainan':'buku';pegang[0]=n;lantai.length=0;lantai.push('rak')}
+let x=lantai.map((n,i)=>`<g transform="translate(${(tiga?215:180)+(i-(lantai.length-1)/2)*55} 160)">${n[0]=='#'?tulis(n.slice(1)):BENDA[n]}</g>`).join('');
+if(a[0]=='sapu')x+=[140,160,180].map(i=>`<g class="daun"><ellipse cx="${i}" cy="181" rx="8" ry="4" fill="#a1662f"/></g>`).join('');
+if(a[0]=='siram')x+=`<g transform="translate(160 162)">${BENDA.pot}</g>`;
+if(a.includes('doa'))x+=px.slice(0,a.length).map(p=>R(p-30,181,60,8,'#00897b',3)).join('');
+return x+a.map((v,i)=>{const cermin=v!='cuek'&&i==1,n=pegang[i];let o=orang(i<2?cast[i]:'P',v,muka(v),n?gambar(n,cermin):ALAT[v]);if(n)o=o.replace(`class="a-${v}"`,`class="a-${v} pg"`);return tokoh(px[i],o,v=='cuek'||cermin,i?'':'datang')}).join('')}
+// papan tempel: kartu yang diletakkan pemain ditempel sesuai urutan jawabannya
+const papanTempel=m=>m&&(m.t=='o'||(m.b&&/^Sila/.test(m.b[0])));
+const gbrSila=t=>{const n=['bintang','rantai','beringin','banteng','padi'].findIndex(k=>t.toLowerCase().includes(k));return n<0?0:n+1};
+function tempel(m,isi,baru){const n=isi.length,w=344/n;
+const kotak=isi.map((t,i)=>{const x=8+i*w,s=t&&gbrSila(t),kata=String(t||'').split(' ').reduce((a,k)=>{if(a.length&&(a[a.length-1]+k).length<w/6)a[a.length-1]+=' '+k;else a.push(k);return a},[]);
+return R(x+2,38,w-4,66,t?'#fff':'#a5d6a7',5)+T(x+w/2,50,9,(m.t=='o'?'':'Sila ')+(i+1),'#1b5e20')+(t?`<g class="${t==baru?'nempel':''}">${s?`<image href="assets/sila${s}.png" x="${x+w/2-22}" y="54" width="44" height="44"/>`:kata.map((k,j)=>T(x+w/2,66+j*10,Math.min(9,w/6),esc(k))).join('')}</g>`:'')}).join('');
+const k=Math.max(0,isi.indexOf(baru)),px=Math.min(320,Math.max(40,8+k*w+w/2-24));
+const kecil=(x,o)=>`<g transform="translate(${x} 184) scale(.68)">${o}</g>`;return R(2,30,356,82,'#2e7d32',8)+kotak+kecil(px,orang('L','tempel','senang'))+kecil(px>180?px-150:px+150,orang('P','diam','senang'))}
+function isiPapan(m){return all('.zone').filter(z=>+z.dataset.z>=0).map(z=>[...z.querySelectorAll('.item')].map(e=>e.textContent.trim()).join(' + '))}
 'Lia Made Nina Oki Putu Rudi Ayu Benny Clara Dimas Eko Fitri'.split(' ').forEach(n=>X[n]=['hh','#'+n+' ikut!,ya']);
 Object.assign(X,{'Mengajak bermain':['kh','bola,ya'],'Meminta maaf':['oh','#Maaf ya,ya'],'Memilih-milih':['uxx','tidak'],'Mendorong teman':['mj','tidak'],'Mendapat barang':['bh','kardus,ya'],'Membayar harga':['bh','uang,#Harga pas'],'Mendapat kembalian':['hb','uang,ya'],'Antre dengan':['zzz',''],'Ajak teman mengembalikannya':['ooh','kardus,ya'],'Membayar sesuai':['bh','uang,ya'],'Beri dia giliran':['hk','bola,ya'],'Jujur mengikuti':['bh','uang,hati'],'Bermusyawarah':['ooo','banteng'],'Bersikap adil':['bhh','makanan,makanan'],'Belajar dengan':['ch','buku,ya'],'Memakai helm':['zh','helm,ya'],'Memberi salam':['oh','#Selamat pagi Kek'],'Antre':['zzz','']});
+[1,2,3,4,5].forEach(n=>BENDA[['bintang','rantai','beringin','banteng','padi'][n-1]]=`<image href="assets/sila${n}.png" x="-24" y="-24" width="48" height="48"/>`);

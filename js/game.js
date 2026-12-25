@@ -20,7 +20,7 @@ show(`<div class="misi">${panggung(m)}<div class="card hasil"><div class="koin">
 const salah=t=>{reaksi('sedih','Hmm, ada yang belum pas. Ayo amati lagi.');bunyi([220,175]);coba++;msg(t||'Belum tepat. Amati lagi, lalu coba perbaiki.')};
 if(m.t=='s'||m.t=='o'){
 const b=m.t=='o'?m.i.map((_,n)=>'Urutan '+(n+1)):m.b, it=m.t=='o'?m.i.map((x,n)=>[x,String(n)]):m.i;
-ar.innerHTML=`<div class="zone" data-z="-1">${acak(it.map((x,n)=>`<button class="item" data-n="${n}">${esc(x[0])}</button>`)).join('')}</div><p>Seret, atau ketuk kartu lalu ketuk kotak tujuan.</p><div class="grid">${b.map((x,n)=>`<div class="zone" data-z="${n}"><b>${esc(x)}</b><br></div>`).join('')}</div>`;
+ar.innerHTML=`<div class="zone" data-z="-1">${acak(it.map((x,n)=>`<button class="item" data-n="${n}">${gbrSila(x[0])&&m.t=='s'&&/^Sila/.test(m.b[0])?`<img src="assets/sila${gbrSila(x[0])}.png" alt="" width="36" height="36" draggable="false" style="vertical-align:middle;pointer-events:none"> ${esc(x[0].replace(/^[^A-Za-z]+/,''))}`:esc(x[0])}</button>`)).join('')}</div><p>Seret, atau ketuk kartu lalu ketuk kotak tujuan.</p><div class="grid">${b.map((x,n)=>`<div class="zone" data-z="${n}"><b>${esc(x)}</b><br></div>`).join('')}</div>`;
 let sel;const taruh=(e,z)=>{z.append(e);if(z.dataset.z!='-1')reaksi('aksi',e.textContent+' → '+z.querySelector('b').textContent,e.textContent);e.classList.remove('sel');sel=null};
 all('.zone').forEach(z=>z.onclick=()=>sel&&taruh(sel,z));
 all('.item').forEach(e=>{let x,y,geser;

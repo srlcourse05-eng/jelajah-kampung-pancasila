@@ -31,7 +31,7 @@ if(jalur.length)return requestAnimationFrame(gerak);tempat=l;aku.classList.remov
 g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}})}
 function dalam(l,kosong){const A_=kosong?()=>"":anak,dasar=[['#fff3d6','#bc8f6a'],['#b3e5fc','#a1887f'],['#b3e5fc','#7cb342'],['#b3e5fc','#9ccc65'],['#ffe0b2','#c8a27a'],['#b3e5fc','#d9a86c'],['#311b92','#6d4c41']][l];
 const isi=[
-R(80,22,200,78,'#8d6e63',4)+R(86,28,188,66,'#2e7d32')+T(180,66,18,'Ayo Belajar!','#fff')+bendera(32,70)+A_(105,160,'#fff','#d32f2f','Selamat pagi!',1.3)+A_(255,160,'#fff','#d32f2f','Aku sudah piket.',1.3)+R(85,142,45,8,'#6d4c41')+R(235,142,45,8,'#6d4c41'),
+R(80,22,200,78,'#8d6e63',4)+R(86,28,188,66,'#2e7d32')+T(180,66,18,'Ayo Belajar!','#fff')+'<image href="assets/garuda.jpg" x="292" y="40" width="62" height="44"/>'+bendera(32,70)+A_(105,160,'#fff','#d32f2f','Selamat pagi!',1.3)+A_(255,160,'#fff','#d32f2f','Aku sudah piket.',1.3)+R(85,142,45,8,'#6d4c41')+R(235,142,45,8,'#6d4c41'),
 P('20,52 90,8 270,8 340,52','#8d4a2b')+[36,314].map(x=>R(x,50,12,100,'#6d4c41')).join('')+A_(180,135,'#8e24aa','#444','Mari bermusyawarah.',1.5)+[90,135,225,270].map((x,i)=>A_(x,168,['#1e88e5','#43a047','#fb8c00','#e91e63'][i],'#444','Saya usul...',1.1)).join(''),
 pohon(45,110)+pohon(315,105)+[['#43a047',130],['#fdd835',165],['#1e88e5',200]].map(([c,x])=>R(x,120,26,36,c,4)+R(x-3,114,32,8,'#555',3)).join('')+A_(90,170,'#fff','#d32f2f','Pilah sampahnya, yuk!',1.3)+A_(265,170,'#ffb300','#333','Aku menyiram bunga.',1.3),
 `<g transform="translate(85 105) scale(1.4)">${BANGUN[3]()}</g>`+`<g transform="translate(280 105) scale(1.2)">${BANGUN[3]()}</g>`+A_(155,175,'#26a69a','#444','Halo, tetangga!',1.3)+A_(215,175,'#ec407a','#444','Mari mampir.',1.3),
