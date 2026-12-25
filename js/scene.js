@@ -38,7 +38,7 @@ pohon(45,110)+pohon(315,105)+[['#43a047',130],['#fdd835',165],['#1e88e5',200]].m
 `<g transform="translate(180 90) scale(1.9)">${lapak(0,0,'#e53935')}</g>`+A_(70,170,'#6d4c41','#333','Silakan, buahnya segar!',1.4)+A_(285,170,'#fff','#d32f2f','Saya antre, ya.',1.4),
 `<path d="M30 180L90 95H270L330 180M180 95V180" stroke="#fff" stroke-width="3" fill="none"/>`+pohon(30,80)+pohon(330,80)+O_(180,150,11,'#fff')+A_(100,160,'#d32f2f','#333','Oper ke aku!',1.4)+A_(260,160,'#1976d2','#333','Ayo, semua ikut!',1.4),
 umbul(10,14,340)+R(30,135,300,30,'#8d6e63')+[['#c62828','Tari dari Aceh!'],['#ffb300','Tari dari Bali!'],['#00897b','Aku dari Papua.'],['#8e24aa','Kita satu Indonesia!']].map(([c,k],i)=>A_(75+i*70,145,c,'#212121',k,1.5)).join('')][l];
-return`<svg class="adegan" viewBox="0 0 360 190">${R(0,0,360,190,dasar[0])}${R(0,120,360,70,dasar[1])}${isi}</svg>`}
+return`<svg class="adegan" viewBox="0 0 360 190">${R(-500,-500,1360,1190,dasar[0])}${R(-500,120,1360,600,dasar[1])}${isi}</svg>`}
 let ac,bunyiOn=true;
 function bunyi(nada,jenis='sine',vol=.15){if(!bunyiOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();nada.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type=jenis;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
 function sampul(){const palem=(x,y)=>`<path d="M${x} ${y}q10 -60 2 -110" stroke="#8d6e63" stroke-width="9" fill="none"/>`+[-160,-120,-60,-20,20,200].map(a=>`<ellipse cx="28" rx="30" ry="7" fill="#2e7d32" transform="translate(${x+2} ${y-110}) rotate(${a})"/>`).join('');

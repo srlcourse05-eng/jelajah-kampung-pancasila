@@ -17,27 +17,32 @@ const kaki=(x,k)=>`<g transform="translate(${x} -34)"><g class="${k}">${L(-5,0,1
 const tangan=(x,k,a='')=>`<g transform="translate(${x} -63)"><g class="${k}">${L(-4,0,9,besar?26:17,baju)}${L(-3,14,7,15,'url(#kulit)')}${O_(0,30,4.5,'url(#kulit)')}${a}</g></g>`;
 const mulut={senang:'M-6 -79q6 7 12 0',sedih:'M-5 -76q5 -5 10 0',marah:'M-5 -77h10'}[muka];
 const belakang=jilbab?`<path d="M-22 -84Q-22 -110 0 -108Q22 -110 22 -84L26 -55H-26Z" fill="${jilbab}"/>`:cw?L(-24,-92,11,36,rambut)+L(13,-92,11,36,rambut)+O_(-18,-93,4,'#e91e63')+O_(18,-93,4,'#e91e63'):'';
-return`<g class="a-${aksi}" transform="scale(${besar?1.12:t<'a'?1:.78})"><ellipse rx="20" ry="4" fill="#0003"/><g class="bd">${kaki(-7,'kl')}${kaki(7,'kr')}${tangan(-13,'tl')}${R(-13,-68,26,37,baju,9)}${cw?P(besar?'-13,-38 13,-38 17,-8 -17,-8':'-13,-40 13,-40 21,-19 -21,-19',bawah):R(-12,-38,24,9,bawah,3)}${besar?'':P('-3,-67 3,-67 0,-46','#d32f2f')}<g class="kp">${belakang}${O_(0,-84,17,'url(#kulit)')}<path d="M-18 -85Q-18 -106 2 -103Q21 -103 17 -83Q6 -97 -18 -85Z" fill="${jilbab||rambut}"/>${O_(-6,-84,2.5,'#222')}${O_(6,-84,2.5,'#222')}${tua?'<g stroke="#555" fill="none"><circle cx="-6" cy="-84" r="5"/><circle cx="6" cy="-84" r="5"/></g>':''}${T_=='A'||T_=='K'?'<path d="M-6 -81h12" stroke="#555" stroke-width="2.5"/>':''}<path d="${mulut}" stroke="#8b1e1e" stroke-width="2.5" fill="none"/>${muka=='marah'?'<path d="M-11 -93l9 4M11 -93l-9 4" stroke="#222" stroke-width="2.5"/>':''}${muka=='sedih'?`<g class="air">${O_(-8,-77,2.5,'#29b6f6')}${O_(9,-77,2.5,'#29b6f6')}</g>`:''}</g>${tangan(13,'tr',alat||'')}</g></g>`}
+return`<g class="a-${aksi}" transform="scale(${besar?1.12:t<'a'?1:.78})"><ellipse rx="20" ry="4" fill="#0003"/><g class="bd">${kaki(-7,'kl')}${kaki(7,'kr')}${tangan(-13,'tl')}${R(-13,-68,26,37,baju,9)}${cw?P(besar?'-13,-38 13,-38 17,-8 -17,-8':'-13,-40 13,-40 21,-19 -21,-19',bawah):R(-12,-38,24,9,bawah,3)}${besar?'':P('-3,-67 3,-67 0,-46','#d32f2f')}<g class="kp">${belakang}${O_(0,-84,17,'url(#kulit)')}<path d="M-18 -85Q-18 -106 2 -103Q21 -103 17 -83Q6 -97 -18 -85Z" fill="${jilbab||rambut}"/>${aksi=='doa'?'<path d="M-10 -84q4 3 8 0M2 -84q4 3 8 0" stroke="#222" stroke-width="2" fill="none"/>':O_(-6,-84,2.5,'#222')+O_(6,-84,2.5,'#222')}${tua?'<g stroke="#555" fill="none"><circle cx="-6" cy="-84" r="5"/><circle cx="6" cy="-84" r="5"/></g>':''}${T_=='A'||T_=='K'?'<path d="M-6 -81h12" stroke="#555" stroke-width="2.5"/>':''}<path d="${mulut}" stroke="#8b1e1e" stroke-width="2.5" fill="none"/>${muka=='marah'?'<path d="M-11 -93l9 4M11 -93l-9 4" stroke="#222" stroke-width="2.5"/>':''}${muka=='sedih'?`<g class="air">${O_(-8,-77,2.5,'#29b6f6')}${O_(9,-77,2.5,'#29b6f6')}</g>`:''}</g>${tangan(13,'tr',alat||'')}</g></g>`}
 const ALAT={sapu:R(-2,22,4,42,'#8d6e63')+P('-12,62 12,62 16,76 -16,76','#fbc02d'),siram:R(-4,28,20,16,'#1e88e5',3)+P('16,30 30,22 32,26 16,38','#1e88e5'),baca:R(-14,24,24,17,'#1565c0',2)+R(-11,27,18,11,'#fff'),buang:O_(0,36,7,'#bdbdbd'),beri:O_(0,36,8,'#ffc107')+T(0,39,9,'Rp')};
-const HURUF={s:'sapu',w:'siram',g:'buang',m:'marah',d:'doa',b:'beri',t:'tari',k:'tendang',c:'baca',o:'bicara',j:'jatuh',h:'senang',x:'sedih',u:'cuek',z:'diam',r:'lari'};
+const HURUF={a:'tata',p:'coret',s:'sapu',w:'siram',g:'buang',m:'marah',d:'doa',b:'beri',t:'tari',k:'tendang',c:'baca',o:'bicara',j:'jatuh',h:'senang',x:'sedih',u:'cuek',z:'diam',r:'lari'};
 const EMOJI=[['🗑️',/sampah/i],['💵',/uang|bayar|kembali/i],['🧸',/mainan/i],['📺',/remote/i],['📚',/buku|belajar|PR/i],['🪑',/meja/i],['🙏',/doa|ibadah/i],['🍚',/makan|sembako|kue/i],['⚽',/main|bola/i],['🧹',/piket|sapu|bersih/i],['🗳️',/pilih|musyawarah|sepakat|usul/i]];
 const NAMA=/Sari|Umi|Bela|Citra|Rani|Lia|Nina|Ani|Cici|Eka|Gita|Intan|Clara|Ayu|Fitri|Kakak perempuan/;
 let misiKini;
 const tokoh=(x,o,balik,kl)=>`<g transform="translate(${x} 184) scale(${balik?-1:1} 1)"><g class="${kl||''}">${o}</g></g>`;
-function lakon(cast,benda,aksi){const [a,b]=[...aksi].map(h=>HURUF[h]),muka=(v,l)=>v=='marah'?'marah':v=='sedih'||v=='jatuh'||(v=='diam'&&l=='cuek')?'sedih':v=='cuek'?'marah':'senang';
-const emo=(x,y,s)=>T(x,y,s,benda);
-let x=a=='beri'?`<g class="kirim">${emo(125,128,30)}</g>`:a=='tendang'?`<g class="gulir">${O_(120,173,11,'#fff')}${O_(120,173,4,'#222')}</g>`+emo(180,95,28):a=='buang'?R(184,152,30,32,'#2e7d32',4)+R(180,147,38,7,'#1b5e20',3)+`<g class="lempar">${emo(122,118,22)}</g>`:`<g class="apung">${emo(180,128,38)}</g>`;
-if(a=='sapu')x+=[125,145,165].map(i=>`<g class="daun"><ellipse cx="${i}" cy="180" rx="8" ry="4" fill="#a1662f"/></g>`).join('');
-if(a=='siram')x+=pohon(160,164)+[0,1,2].map(i=>`<g class="tetes" style="animation-delay:${i*.2}s">${O_(128+i*9,128,3,'#29b6f6')}</g>`).join('');
-if(a=='tari'||b=='tari')x+=[0,1,2].map(i=>`<g class="not" style="animation-delay:${i*.5}s">${T(130+i*50,150,22,'♫','#6a1b9a')}</g>`).join('');
-if(a=='marah')x+=`<g class="kilat">${P('180,60 165,100 178,98 168,135 198,88 184,90 196,60','#ff5722')}</g>`;
+function lakon(cast,benda,aksi){const [a,b]=[...aksi].map(h=>HURUF[h]),muka=(v,l)=>v=='marah'||v=='coret'?'marah':v=='sedih'||v=='jatuh'||(v=='diam'&&l=='cuek')?'sedih':v=='cuek'?'marah':'senang';
+const gbr=BENDA[EMO[benda]||benda]||'',di=(x,y,s=1.3,isi=gbr)=>`<g transform="translate(${x} ${y}) scale(${s})">${isi}</g>`;
+let x;
+if(a=='doa')x=[85,275].map(p=>R(p-30,180,60,9,'#00897b',3)).join('')+di(180,160,1.4,BENDA.lilin);
+else if(a=='tata')x=di(225,145,1.2,BENDA.rak)+[0,1,2].map(i=>`<g class="simpan" style="animation-delay:${i*.6}s">${di(125+i*8,178,.8,benda=='mainan'?BENDA.mainan:BENDA.buku)}</g>`).join('');
+else if(a=='coret')x=di(150,160,1.5,BENDA.meja)+`<path class="garis" d="M128 148l12 -8 6 10 10 -12 8 12 12 -8" stroke="#d32f2f" stroke-width="3" fill="none"/>`;
+else if(a=='beri')x=`<g class="kirim">${di(130,135,1.1)}</g>`;
+else if(a=='tendang')x=`<g class="gulir">${di(120,170,1,BENDA.bola)}</g>`;
+else if(a=='buang')x=R(196,152,30,32,'#2e7d32',4)+R(192,147,38,7,'#1b5e20',3)+`<g class="lempar">${di(125,125,1)}</g>`;
+else x=`<g class="apung">${di(180,138,1.5)}</g>`;
+if(a=='sapu')x=[125,145,165].map(i=>`<g class="daun"><ellipse cx="${i}" cy="180" rx="8" ry="4" fill="#a1662f"/></g>`).join('');
+if(a=='siram')x=di(160,160,1.6,BENDA.pot)+[0,1,2].map(i=>`<g class="tetes" style="animation-delay:${i*.2}s">${O_(132+i*9,125,3,'#29b6f6')}</g>`).join('');
+if(a=='tari')x=[0,1,2].map(i=>`<g class="not" style="animation-delay:${i*.5}s">${T(130+i*50,150,22,'♫','#6a1b9a')}</g>`).join('');
 return x+tokoh(85,orang(cast[0],a,muka(a,b),ALAT[a]),a=='cuek','datang')+tokoh(275,orang(cast[1],b,muka(b,a),ALAT[b]),b!='cuek')}
 function panggung(m){misiKini=m;const [cast,benda,awal]=SPEC[m.id]||['LP','⭐','oo'],kata=(CERITA[m.id]||[0,m.c])[1];
 return dalam(m.l,true).replace('</svg>',`<defs><radialGradient id="kulit" cx=".35" cy=".3" r=".8"><stop stop-color="#ffdfc0"/><stop offset="1" stop-color="#e0a173"/></radialGradient></defs><g class="lakon">${lakon(cast,benda,awal)}</g><g class="ucap">${balon(kata)}</g></svg>`)}
 function reaksi(jenis,teks,isi){const s=$('.adegan');if(!s)return;const m=misiKini,v=SPEC[m.id]||['LP','⭐','oo'];let [cast,benda,aksi]=v;
-const n=m.o?m.o.findIndex(o=>o[0]==isi):-1;
-if(n>=0&&v[3+n])aksi=v[3+n];
-else if(isi&&jenis=='aksi'){const p=aksiDari(isi),h=Object.keys(HURUF).find(k=>HURUF[k]==p)||'o';aksi=h+(h=='m'?'x':h=='o'?'o':'h');benda=(EMOJI.find(e=>e[1].test(isi))||[benda])[0];
-if(/Ibu/.test(isi))cast=cast[0]+'I';if(/Ayah/.test(isi))cast=cast[0]+'A';if(NAMA.test(teks))cast='P'+cast[1]}
-else if(jenis=='senang')aksi='hh';else aksi='xo';
+const n=m.o?m.o.findIndex(o=>o[0]==isi):-1,r=isi&&cocok(isi);
+if(n>=0){aksi=v[3+n]||aksi;if(r){if(r[2]!='-')benda=r[2];if(m.o[n][1]||r[1][0]=='m'||r[1][0]=='u')aksi=r[1]}}
+else if(r&&jenis=='aksi'){aksi=r[1];if(r[2]!='-')benda=r[2];if(/Ibu/.test(isi))cast=cast[0]+'I';if(NAMA.test(isi))cast='P'+cast[1]}
+else if(jenis=='senang')aksi='hh';else if(jenis=='sedih')aksi='xo';
 s.querySelector('.ucap').innerHTML=balon(teks);s.querySelector('.lakon').innerHTML=lakon(cast,benda,aksi)}
