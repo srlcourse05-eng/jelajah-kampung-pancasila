@@ -39,10 +39,10 @@ if(a=='siram')x=di(160,160,1.6,BENDA.pot)+[0,1,2].map(i=>`<g class="tetes" style
 if(a=='tari')x=[0,1,2].map(i=>`<g class="not" style="animation-delay:${i*.5}s">${T(130+i*50,150,22,'♫','#6a1b9a')}</g>`).join('');
 return x+tokoh(85,orang(cast[0],a,muka(a,b),ALAT[a]),a=='cuek','datang')+tokoh(275,orang(cast[1],b,muka(b,a),ALAT[b]),b!='cuek')}
 function panggung(m){misiKini=m;const [cast,benda,awal]=SPEC[m.id]||['LP','⭐','oo'],kata=(CERITA[m.id]||[0,m.c])[1];
-return dalam(m.l,true).replace('</svg>',`<defs><radialGradient id="kulit" cx=".35" cy=".3" r=".8"><stop stop-color="#ffdfc0"/><stop offset="1" stop-color="#e0a173"/></radialGradient></defs><g class="lakon">${lakon(cast,benda,awal)}</g><g class="ucap">${balon(kata)}</g></svg>`)}
+return dalam(m.l,true).replace('</svg>',`<defs><radialGradient id="kulit" cx=".35" cy=".3" r=".8"><stop stop-color="#ffdfc0"/><stop offset="1" stop-color="#e0a173"/></radialGradient></defs><g class="lakon">${khusus(m.id)?susun(cast,khusus(m.id)):lakon(cast,benda,awal)}</g><g class="ucap">${balon(kata)}</g></svg>`)}
 function reaksi(jenis,teks,isi){const s=$('.adegan');if(!s)return;const m=misiKini,v=SPEC[m.id]||['LP','⭐','oo'];let [cast,benda,aksi]=v;
 const n=m.o?m.o.findIndex(o=>o[0]==isi):-1,r=isi&&cocok(isi);
 if(n>=0){aksi=v[3+n]||aksi;if(r){if(r[2]!='-')benda=r[2];if(m.o[n][1]||r[1][0]=='m'||r[1][0]=='u')aksi=r[1]}}
 else if(r&&jenis=='aksi'){aksi=r[1];if(r[2]!='-')benda=r[2];if(/Ibu/.test(isi))cast=cast[0]+'I';if(NAMA.test(isi))cast='P'+cast[1]}
 else if(jenis=='senang')aksi='hh';else if(jenis=='sedih')aksi='xo';
-s.querySelector('.ucap').innerHTML=balon(teks);s.querySelector('.lakon').innerHTML=lakon(cast,benda,aksi)}
+s.querySelector('.ucap').innerHTML=balon(teks);const k=isi&&khusus(isi);if(/Membantah Ibu|kepada Ibu/.test(isi||''))cast=cast[0]+'I';s.querySelector('.lakon').innerHTML=k?susun(cast,k):jenis=='senang'&&!isi&&khusus(m.id)?susun(cast,['hh',khusus(m.id)[1]]):lakon(cast,benda,aksi)}
