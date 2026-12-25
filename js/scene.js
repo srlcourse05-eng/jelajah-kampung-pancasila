@@ -18,7 +18,7 @@ const BANGUN=[
 const POS=[[88,80],[272,80],[180,220],[88,360],[272,360],[88,500],[272,500]];
 let tempat=null,sibuk=false;
 function peta(){document.body.className='';sibuk=false;const buka=[...String(materi[1])].map(Number),[px,py]=tempat===null?[180,668]:[POS[tempat][0],POS[tempat][1]+94];
-const lok=POS.map(([x,y],l)=>{const ms=misiDi(l),ok=buka.includes(l)&&ms.length,n=ms.filter(m=>st[m.id]).length;
+const lok=POS.map(([x,y],l)=>{const ms=misiDi(l),ok=ms.length,n=ms.filter(m=>st[m.id]).length;
 return`<g transform="translate(${x} ${y})" ${ok?`class="loc" data-l="${l}" role="button" tabindex="0"`:'class="kunci"'}>${BANGUN[l]()}${R(-70,40,140,36,'#fff',10)}${T(0,55,13,esc(D.lokasi[l][1]))}${T(0,70,11,!ok?'🔒 Belum terbuka':n==ms.length?'✅ Selesai':`🪙 Misi ${n}/${ms.length}`)}</g>`}).join('');
 show(`<h2>Peta Desa Pancasila</h2><p>🪙 ${skor} koin · 🏅 ${[...badge].join(', ')||'belum ada lencana'}<br>Ketuk tempat tujuanmu.</p><svg class="kampung" viewBox="0 0 360 700">${R(0,0,360,700,'#9ccc65',18)}<path d="M-10 150C90 120 120 300 230 300S330 270 370 300" stroke="#4fc3f7" stroke-width="24" fill="none"/><path d="M180 690V174M88 174H272M88 314H272M88 454H272M88 594H272" stroke="#e8cf9a" stroke-width="22" fill="none" stroke-linecap="round"/>${[[20,200],[340,210],[180,60],[25,30],[335,30],[180,400],[180,540],[40,650],[320,650]].map(p=>pohon(...p)).join('')}${lok}${R(122,632,14,60,'#8d4a2b')}${R(224,632,14,60,'#8d4a2b')}${P('110,634 180,608 250,634','#c62828')}${R(134,630,92,18,'#fff8e1',4)}${T(180,643,10,'GERBANG DESA')}<g id="aku">${anak(0,0,'#fff','#d32f2f','',1.1)}</g></svg>`);
 const aku=$('#aku');let cur=[px,py];const taruh=(x,y,h=1)=>aku.setAttribute('transform',`translate(${x} ${y}) scale(${h} 1)`);taruh(px,py);
