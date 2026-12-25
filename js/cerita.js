@@ -9,28 +9,35 @@ const CERITA={
 const balon=t=>{const b=[''];String(t).split(' ').forEach(k=>{if((b[b.length-1]+k).length>46)b.push('');b[b.length-1]+=k+' '});return R(20,3,320,8+b.length*13,'#fff',10)+b.map((x,i)=>T(180,15+i*13,11,esc(x))).join('')};
 const POLA=[['siram',/siram|tanam|bunga|bibit/i],['buang',/sampah|bungkus|selokan|daun/i],['sapu',/sapu|piket|bersih|rapi|merapikan/i],['marah',/teriak|ejek|rebut|dorong|ganggu|marah|mencoret|membantah|menyalahkan|paksa|curiga|bertengkar|berisik|tertawa/i],['doa',/doa|ibadah|hari raya/i],['antre',/antre|antrean|baris|menyela/i],['beri',/uang|kembali|bayar|sembako|bantuan|berbagi|membagi|mengirim|timbang|barang/i],['tolong',/tolong|jenguk|bantu|sakit|jatuh|membela|semangat/i],['tari',/tari|baju|pakaian|pawai|festival|ulos|bodo|cele|baba/i],['musik',/musik|lagu|angklung|sasando|tifa|kolintang|serune/i],['bola',/main|bola|tim|lomba|estafet|oper|giliran/i],['baca',/belajar|buku|PR|tugas|catat|peraturan|UU|undang|berita|kabar|pelajaran/i],['bicara',/usul|dapat|musyawarah|sepakat|dengar|bicara|sapa|salam|tanya/i]];
 const aksiDari=(t,d='bicara')=>(POLA.find(p=>p[1].test(t))||[d])[0];
+const SPEC=Object.fromEntries('K1-01 LP ⭐ oo;K1-02 PL 🇮🇩 oo;K1-03 LP 📚 cz;K1-04 PL 🔔 rr;K1-05 LI 🧸 so;K1-06 Ll 🚂 mx oh mx;K1-07 LP 👦 xm oh mx;K1-08 LP 🩹 jx;K1-09 PL ⚽ kk;K1-10 PL 🍜 oo;K2-01 LP 🤲 od;K2-02 PL 📖 cc;K2-03 LI 🛒 zz zz mx;K2-04 AI ⚖️ bo;K2-05 LP ⚽ kx bh kx;K2-06 PL 🏁 rr;K2-07 LP 🍂 sg;K2-08 PL 🧩 oo;K2-09 LN 🏮 od oh mx;K2-10 PL 🎶 th;K3-01 PL 📋 oo;K3-02 LP 🧹 zx sh sh ux;K3-03 LP 🚰 mx oh mx;K3-04 PL 🎨 oo;K3-05 AI 🍳 os;K3-06 LP 🧃 gs;K3-07 PL 🎨 oo;K3-08 LP 👋 oz oh ux;K3-09 PL 🏁 rx;K3-10 PL 👘 th;K4-01 LP ⭐ oo;K4-02 LK 🪖 oo;K4-03 AI 🛝 oo oh oh mx;K4-04 LA 📻 md zd ch mx;K4-05 PI 🛍️ bo;K4-06 LI 🍊 bo bh zx;K4-07 LP ⚽ xm oh mx;K4-08 PL 🏁 kk;K4-09 PL 🥁 tt;K4-10 PL 💃 oo oh th ux;K5-01 LP 🇮🇩 od;K5-02 PL 💬 oo;K5-03 AI 📝 oo;K5-04 PL 🌱 ws;K5-05 LP 🧺 sx sh oh ux;K5-06 LP 📱 mm oh oh mx;K5-07 PI 💰 xo oh ch ux;K5-08 LP ⚽ kk;K5-09 PL 🎭 th;K5-10 PL 🎤 ox th th mx;K6-01 LA 🏛️ oo;K6-02 AL 📜 co;K6-03 AI 💧 oo oh oh mx;K6-04 LP 🌳 sw;K6-05 AI 🔊 mm;K6-06 LN 🍲 ox bh bh ux;K6-07 AN 📦 bz bh bh mx;K6-08 LP 🤝 oo;K6-09 AI 📱 mx zh oh mx;K6-10 PL 👘 om th th mx;T1-1 LP 🎲 oo oh mx;T1-2 LP 🍬 zz gh ux;T1-4 LI 💵 oo bh ux;T2-1 PL 🎲 mm oh mx;T3-4 LI 💵 bo bh ux;T4-2 AI 🍂 sx sh gx'.split(';').map(x=>{const [id,...v]=x.split(' ');return[id,v]}));
 const L=(x,y,w,h,f)=>R(x,y,w,h,f,w/2);
-function orang(baju,bawah,aksi,muka,alat){const kaki=(x,k)=>`<g transform="translate(${x} -34)"><g class="${k}">${L(-5,0,10,32,bawah)}${R(-7,28,14,7,'#222',3)}</g></g>`;
-const tangan=(x,k,a='')=>`<g transform="translate(${x} -63)"><g class="${k}">${L(-4,0,9,17,baju)}${L(-3,14,7,15,'url(#kulit)')}${O_(0,30,4.5,'url(#kulit)')}${a}</g></g>`;
+function orang(t,aksi,muka,alat){const T_=t.toUpperCase(),cw='PIN'.includes(T_),besar='IAKN'.includes(T_),tua='KN'.includes(T_);
+const baju={L:'#fafafa',P:'#fafafa',I:'#8e24aa',A:'#2e7d32',K:'#8d6e63',N:'#00897b'}[T_],bawah={L:'#c62828',P:'#c62828',I:'#5d4037',A:'#37474f',K:'#4e342e',N:'#6d4c41'}[T_],rambut=tua?'#cfd8dc':'#33211a',jilbab=T_=='I'?'#f48fb1':T_=='N'?'#eceff1':'';
+const kaki=(x,k)=>`<g transform="translate(${x} -34)"><g class="${k}">${L(-5,0,10,32,cw?'url(#kulit)':bawah)}${R(-7,28,14,7,'#222',3)}</g></g>`;
+const tangan=(x,k,a='')=>`<g transform="translate(${x} -63)"><g class="${k}">${L(-4,0,9,besar?26:17,baju)}${L(-3,14,7,15,'url(#kulit)')}${O_(0,30,4.5,'url(#kulit)')}${a}</g></g>`;
 const mulut={senang:'M-6 -79q6 7 12 0',sedih:'M-5 -76q5 -5 10 0',marah:'M-5 -77h10'}[muka];
-return`<g class="a-${aksi}"><ellipse rx="20" ry="4" fill="#0003"/><g class="bd">${kaki(-7,'kl')}${kaki(7,'kr')}${tangan(-13,'tl')}${R(-13,-68,26,37,baju,9)}${R(-12,-38,24,9,bawah,3)}${P('-3,-67 3,-67 0,-46','#d32f2f')}<g class="kp">${O_(0,-84,17,'url(#kulit)')}<path d="M-18 -85Q-18 -106 2 -103Q21 -103 17 -83Q6 -97 -18 -85Z" fill="#33211a"/>${O_(-6,-84,2.5,'#222')}${O_(6,-84,2.5,'#222')}<path d="${mulut}" stroke="#8b1e1e" stroke-width="2.5" fill="none"/>${muka=='marah'?'<path d="M-11 -92l9 4M11 -92l-9 4" stroke="#222" stroke-width="2.5"/>':''}${muka=='sedih'?`<g class="air">${O_(-8,-78,2.5,'#29b6f6')}${O_(9,-78,2.5,'#29b6f6')}</g>`:''}</g>${tangan(13,'tr',alat||'')}</g></g>`}
+const belakang=jilbab?`<path d="M-22 -84Q-22 -110 0 -108Q22 -110 22 -84L26 -55H-26Z" fill="${jilbab}"/>`:cw?L(-24,-92,11,36,rambut)+L(13,-92,11,36,rambut)+O_(-18,-93,4,'#e91e63')+O_(18,-93,4,'#e91e63'):'';
+return`<g class="a-${aksi}" transform="scale(${besar?1.12:t<'a'?1:.78})"><ellipse rx="20" ry="4" fill="#0003"/><g class="bd">${kaki(-7,'kl')}${kaki(7,'kr')}${tangan(-13,'tl')}${R(-13,-68,26,37,baju,9)}${cw?P(besar?'-13,-38 13,-38 17,-8 -17,-8':'-13,-40 13,-40 21,-19 -21,-19',bawah):R(-12,-38,24,9,bawah,3)}${besar?'':P('-3,-67 3,-67 0,-46','#d32f2f')}<g class="kp">${belakang}${O_(0,-84,17,'url(#kulit)')}<path d="M-18 -85Q-18 -106 2 -103Q21 -103 17 -83Q6 -97 -18 -85Z" fill="${jilbab||rambut}"/>${O_(-6,-84,2.5,'#222')}${O_(6,-84,2.5,'#222')}${tua?'<g stroke="#555" fill="none"><circle cx="-6" cy="-84" r="5"/><circle cx="6" cy="-84" r="5"/></g>':''}${T_=='A'||T_=='K'?'<path d="M-6 -81h12" stroke="#555" stroke-width="2.5"/>':''}<path d="${mulut}" stroke="#8b1e1e" stroke-width="2.5" fill="none"/>${muka=='marah'?'<path d="M-11 -93l9 4M11 -93l-9 4" stroke="#222" stroke-width="2.5"/>':''}${muka=='sedih'?`<g class="air">${O_(-8,-77,2.5,'#29b6f6')}${O_(9,-77,2.5,'#29b6f6')}</g>`:''}</g>${tangan(13,'tr',alat||'')}</g></g>`}
 const ALAT={sapu:R(-2,22,4,42,'#8d6e63')+P('-12,62 12,62 16,76 -16,76','#fbc02d'),siram:R(-4,28,20,16,'#1e88e5',3)+P('16,30 30,22 32,26 16,38','#1e88e5'),baca:R(-14,24,24,17,'#1565c0',2)+R(-11,27,18,11,'#fff'),buang:O_(0,36,7,'#bdbdbd'),beri:O_(0,36,8,'#ffc107')+T(0,39,9,'Rp')};
-const tokoh=(x,o,balik,kl)=>`<g transform="translate(${x} 183) scale(${balik?-1.05:1.05} 1.05)"><g class="${kl||''}">${o}</g></g>`;
-function lakon(aksi,jenis){const buruk=jenis=='sedih'||aksi=='marah',a=aksi;
-const aA=a=='bola'?'tendang':a,mA=a=='marah'?'marah':buruk?'sedih':'senang';
-const aB=buruk?'sedih':jenis=='senang'?'senang':({bola:'tendang',tari:'tari',musik:'tari',doa:'doa',antre:'antre',tolong:'jatuh',sapu:'sapu',buang:'bicara',siram:'bicara'}[a]||'bicara');
-let x={buang:R(182,152,28,32,'#2e7d32',4)+R(178,147,36,7,'#1b5e20',3)+`<g class="lempar">${O_(125,115,7,'#eee')}</g>`,
-sapu:[120,140,160].map(i=>`<g class="daun"><ellipse cx="${i}" cy="180" rx="8" ry="4" fill="#a1662f"/></g>`).join(''),
-siram:P('150,165 180,165 175,184 155,184','#bf6b3a')+pohon(165,145)+[0,1,2].map(i=>`<g class="tetes" style="animation-delay:${i*.2}s">${O_(132+i*9,130,3,'#29b6f6')}</g>`).join(''),
-bola:`<g class="gulir">${O_(125,174,10,'#fff')}${O_(125,174,4,'#222')}</g>`,
-beri:`<g class="kirim">${O_(125,125,11,'#ffc107')}${T(125,129,11,'Rp')}</g>`,
-tari:[0,1,2].map(i=>`<g class="not" style="animation-delay:${i*.5}s">${T(140+i*40,140,22,'♪','#6a1b9a')}</g>`).join(''),
-marah:`<g class="kilat">${P('180,70 165,110 178,108 168,145 198,98 184,100 196,70','#ff5722')}</g>`,
-antre:lapak(195,150,'#e53935')}[a]||'';
-if(a=='musik')x=[0,1,2,3].map(i=>`<g class="not" style="animation-delay:${i*.4}s">${T(120+i*40,140,22,'♫','#6a1b9a')}</g>`).join('')+R(125,160,40,22,'#c8893f',6);
-if(a=='antre')x+=tokoh(45,orang('#8e24aa','#333','antre','senang'));
-return x+tokoh(a=='antre'?100:80,orang('#fafafa','#c62828',aA,mA,ALAT[a]),a=='marah'?false:jenis=='sedih','datang')+tokoh(a=='antre'?300:265,orang('#42a5f5','#1a237e',aB,buruk?'sedih':'senang'),true)}
-function panggung(m){const kata=(CERITA[m.id]||[0,m.c])[1],awal=aksiDari(m.c+' '+m.q),j=/sedih|ejek|sakit|jatuh|malu|kalah|kotor|berserakan|berebut|bertengkar/i.test(m.c+kata)?'sedih':'aksi';
-return dalam(m.l,true).replace('</svg>',`<defs><radialGradient id="kulit" cx=".35" cy=".3" r=".8"><stop stop-color="#ffdfc0"/><stop offset="1" stop-color="#e0a173"/></radialGradient></defs><g class="lakon">${lakon(awal,j=='sedih'&&awal!='tolong'?'sedih':'aksi')}</g><g class="ucap">${balon(kata)}</g></svg>`)}
-function reaksi(jenis,teks,isi){const s=$('.adegan');if(!s)return;let a=aksiDari(isi||teks,jenis=='sedih'?'cuek':'bicara');if(jenis=='sedih'&&a!='marah')a='cuek';
-s.querySelector('.ucap').innerHTML=balon(teks);s.querySelector('.lakon').innerHTML=lakon(a,jenis)}
+const HURUF={s:'sapu',w:'siram',g:'buang',m:'marah',d:'doa',b:'beri',t:'tari',k:'tendang',c:'baca',o:'bicara',j:'jatuh',h:'senang',x:'sedih',u:'cuek',z:'diam',r:'lari'};
+const EMOJI=[['🗑️',/sampah/i],['💵',/uang|bayar|kembali/i],['🧸',/mainan/i],['📺',/remote/i],['📚',/buku|belajar|PR/i],['🪑',/meja/i],['🙏',/doa|ibadah/i],['🍚',/makan|sembako|kue/i],['⚽',/main|bola/i],['🧹',/piket|sapu|bersih/i],['🗳️',/pilih|musyawarah|sepakat|usul/i]];
+const NAMA=/Sari|Umi|Bela|Citra|Rani|Lia|Nina|Ani|Cici|Eka|Gita|Intan|Clara|Ayu|Fitri|Kakak perempuan/;
+let misiKini;
+const tokoh=(x,o,balik,kl)=>`<g transform="translate(${x} 184) scale(${balik?-1:1} 1)"><g class="${kl||''}">${o}</g></g>`;
+function lakon(cast,benda,aksi){const [a,b]=[...aksi].map(h=>HURUF[h]),muka=(v,l)=>v=='marah'?'marah':v=='sedih'||v=='jatuh'||(v=='diam'&&l=='cuek')?'sedih':v=='cuek'?'marah':'senang';
+const emo=(x,y,s)=>T(x,y,s,benda);
+let x=a=='beri'?`<g class="kirim">${emo(125,128,30)}</g>`:a=='tendang'?`<g class="gulir">${O_(120,173,11,'#fff')}${O_(120,173,4,'#222')}</g>`+emo(180,95,28):a=='buang'?R(184,152,30,32,'#2e7d32',4)+R(180,147,38,7,'#1b5e20',3)+`<g class="lempar">${emo(122,118,22)}</g>`:`<g class="apung">${emo(180,128,38)}</g>`;
+if(a=='sapu')x+=[125,145,165].map(i=>`<g class="daun"><ellipse cx="${i}" cy="180" rx="8" ry="4" fill="#a1662f"/></g>`).join('');
+if(a=='siram')x+=pohon(160,164)+[0,1,2].map(i=>`<g class="tetes" style="animation-delay:${i*.2}s">${O_(128+i*9,128,3,'#29b6f6')}</g>`).join('');
+if(a=='tari'||b=='tari')x+=[0,1,2].map(i=>`<g class="not" style="animation-delay:${i*.5}s">${T(130+i*50,150,22,'♫','#6a1b9a')}</g>`).join('');
+if(a=='marah')x+=`<g class="kilat">${P('180,60 165,100 178,98 168,135 198,88 184,90 196,60','#ff5722')}</g>`;
+return x+tokoh(85,orang(cast[0],a,muka(a,b),ALAT[a]),a=='cuek','datang')+tokoh(275,orang(cast[1],b,muka(b,a),ALAT[b]),b!='cuek')}
+function panggung(m){misiKini=m;const [cast,benda,awal]=SPEC[m.id]||['LP','⭐','oo'],kata=(CERITA[m.id]||[0,m.c])[1];
+return dalam(m.l,true).replace('</svg>',`<defs><radialGradient id="kulit" cx=".35" cy=".3" r=".8"><stop stop-color="#ffdfc0"/><stop offset="1" stop-color="#e0a173"/></radialGradient></defs><g class="lakon">${lakon(cast,benda,awal)}</g><g class="ucap">${balon(kata)}</g></svg>`)}
+function reaksi(jenis,teks,isi){const s=$('.adegan');if(!s)return;const m=misiKini,v=SPEC[m.id]||['LP','⭐','oo'];let [cast,benda,aksi]=v;
+const n=m.o?m.o.findIndex(o=>o[0]==isi):-1;
+if(n>=0&&v[3+n])aksi=v[3+n];
+else if(isi&&jenis=='aksi'){const p=aksiDari(isi),h=Object.keys(HURUF).find(k=>HURUF[k]==p)||'o';aksi=h+(h=='m'?'x':h=='o'?'o':'h');benda=(EMOJI.find(e=>e[1].test(isi))||[benda])[0];
+if(/Ibu/.test(isi))cast=cast[0]+'I';if(/Ayah/.test(isi))cast=cast[0]+'A';if(NAMA.test(teks))cast='P'+cast[1]}
+else if(jenis=='senang')aksi='hh';else aksi='xo';
+s.querySelector('.ucap').innerHTML=balon(teks);s.querySelector('.lakon').innerHTML=lakon(cast,benda,aksi)}
