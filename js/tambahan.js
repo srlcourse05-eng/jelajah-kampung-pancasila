@@ -25,3 +25,10 @@ const efek=n=>(SFX[n]||SFX.bicara)();
 function muat(){const k=document.querySelector('#app .kanan')||document.querySelector('#app .hasil');if(!k)return;k.style.fontSize='';let f=parseFloat(getComputedStyle(k).fontSize);while(k.scrollHeight>k.clientHeight+1&&f>7){f-=.5;k.style.fontSize=f+'px'}}
 new MutationObserver(()=>muat()).observe(document.getElementById('app'),{childList:true,subtree:true});
 addEventListener('resize',muat);
+// musik latar lembut bernada pentatonik, dibuat langsung oleh browser
+let musikOn=true,musikTimer=null,ketuk=0;
+const LAGU=[523,0,659,784,880,0,784,659,587,0,659,784,659,0,587,0,523,587,659,0,880,0,784,0,659,587,523,0,587,0,523,0],BASS=[131,175,147,196];
+function nada(f,lama,vol,jenis){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.05;o.type=jenis;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+lama);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+lama+.05)}
+function putar(){if(musikTimer||!musikOn||!bunyiOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();musikTimer=setInterval(()=>{if(document.hidden||!musikOn||!bunyiOn)return;const i=ketuk++%LAGU.length;if(LAGU[i])nada(LAGU[i],.9,.035,'sine');if(i%8==0)nada(BASS[i/8],2.6,.05,'triangle')},340)}catch(e){}}
+addEventListener('pointerdown',putar);addEventListener('keydown',putar);
+document.getElementById('musik').onclick=e=>{musikOn=!musikOn;e.currentTarget.style.opacity=musikOn?1:.45;putar()};
